@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Layout, 
   FileText, 
@@ -16,7 +16,8 @@ import {
   Loader2,
   ChevronRight,
   Image as ImageIcon,
-  Mic
+  Mic,
+  X
 } from 'lucide-react';
 import { Note, Task, Idea, ChatMessage, ViewState } from './types';
 import { Button, Input, Card, Badge, Modal } from './components/SharedUI';
@@ -36,16 +37,16 @@ const LoginScreen = () => {
       setUser({ 
         name, 
         isLoggedIn: true, 
-        avatarUrl: `https://ui-avatars.com/api/?name=${name}&background=8b5cf6&color=fff&rounded=true` 
+        avatarUrl: `https://ui-avatars.com/api/?name=${name}&background=3981F6&color=fff&rounded=true` 
       });
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-indigo-200 via-purple-50 to-indigo-200 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 p-6">
+    <div className="flex min-h-screen items-center justify-center bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-blue-100 via-sky-50 to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-blue-950 p-6">
       <div className="w-full max-w-md space-y-8 rounded-3xl bg-white/80 p-10 shadow-2xl backdrop-blur-xl dark:bg-slate-900/80 ring-1 ring-white/50">
         <div className="text-center">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-primary-500 to-indigo-500 text-white shadow-lg shadow-primary-500/30 transform rotate-3">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-primary-500 to-sky-500 text-white shadow-lg shadow-primary-500/30 transform rotate-3">
             <Sparkles className="h-10 w-10" />
           </div>
           <h2 className="mt-8 text-4xl font-black text-slate-800 dark:text-white tracking-tight">VibePad</h2>
@@ -80,13 +81,17 @@ const NotesView = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [currentNote, setCurrentNote] = useState<Partial<Note>>({});
   const [loadingSummary, setLoadingSummary] = useState(false);
+  
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleSave = () => {
-    if (!currentNote.title || !currentNote.content) return;
+    if (!currentNote.title && !currentNote.content && !currentNote.imageUrl) return;
+    
     const note: Note = {
       id: currentNote.id || Date.now().toString(),
-      title: currentNote.title,
-      content: currentNote.content,
+      title: currentNote.title || 'Untitled Note',
+      content: currentNote.content || '',
+      imageUrl: currentNote.imageUrl,
       tags: [],
       createdAt: currentNote.createdAt || Date.now(),
       updatedAt: Date.now(),
@@ -109,6 +114,21 @@ const NotesView = () => {
     setLoadingSummary(false);
   };
 
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        setCurrentNote(prev => ({ ...prev, imageUrl: base64String }));
+        setIsEditing(true); // Ensure modal opens if uploaded from collapsed state
+      };
+      reader.readAsDataURL(file);
+    }
+    // Reset input
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
   return (
     <div className="max-w-5xl mx-auto space-y-8 animate-fade-in">
       <div className="flex flex-col items-center justify-center text-center space-y-2">
@@ -119,20 +139,37 @@ const NotesView = () => {
       {/* Centered New Note Trigger Card */}
       <div className="mx-auto w-full max-w-2xl relative z-10">
         <div 
-          onClick={() => { setCurrentNote({}); setIsEditing(true); }}
-          className="group relative flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] ring-1 ring-slate-900/5 transition-all hover:-translate-y-1 hover:shadow-[0_8px_25px_-5px_rgba(0,0,0,0.15)] cursor-text dark:bg-slate-800 dark:ring-white/10 dark:shadow-none dark:hover:bg-slate-750"
+          className="group relative flex items-center justify-between rounded-2xl bg-white shadow-[0_4px_20px_-4px_rgba(57,129,246,0.15)] ring-1 ring-slate-900/5 transition-all hover:shadow-[0_8px_25px_-5px_rgba(57,129,246,0.2)] dark:bg-slate-800 dark:ring-white/10 dark:shadow-none dark:hover:bg-slate-750"
         >
-          <div className="flex-1 px-2 text-lg font-medium text-slate-400 group-hover:text-slate-500 dark:text-slate-500 dark:group-hover:text-slate-400">
+          <div 
+             onClick={() => { setCurrentNote({}); setIsEditing(true); }}
+             className="flex-1 px-5 py-4 text-lg font-medium text-slate-400 cursor-text group-hover:text-slate-500 dark:text-slate-500 dark:group-hover:text-slate-400"
+          >
             Take a note...
           </div>
-          <div className="flex items-center gap-2 pr-2 opacity-60 group-hover:opacity-100 transition-opacity">
-            <button className="p-2 rounded-full hover:bg-slate-100 text-slate-500 dark:hover:bg-slate-700">
+          
+          <div className="flex items-center gap-1 pr-3">
+             <input 
+                type="file" 
+                ref={fileInputRef} 
+                className="hidden" 
+                accept="image/*" 
+                onChange={handleImageUpload} 
+             />
+            
+            <button 
+              onClick={() => { setCurrentNote({}); setIsEditing(true); }}
+              className="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 dark:hover:bg-slate-700 transition-colors" title="New List">
               <CheckSquare className="h-5 w-5" />
             </button>
-            <button className="p-2 rounded-full hover:bg-slate-100 text-slate-500 dark:hover:bg-slate-700">
+            <button 
+              onClick={() => fileInputRef.current?.click()}
+              className="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 dark:hover:bg-slate-700 transition-colors" title="Add Image">
               <ImageIcon className="h-5 w-5" />
             </button>
-            <button className="p-2 rounded-full hover:bg-slate-100 text-slate-500 dark:hover:bg-slate-700">
+            <button 
+              onClick={() => { setCurrentNote({}); setIsEditing(true); }} // Placeholder for mic
+              className="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 dark:hover:bg-slate-700 transition-colors" title="Voice Note">
               <Mic className="h-5 w-5" />
             </button>
           </div>
@@ -141,21 +178,26 @@ const NotesView = () => {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {notes.map(note => (
-          <Card key={note.id} onClick={() => { setCurrentNote(note); setIsEditing(true); }} className="h-72 flex flex-col relative group overflow-hidden border-t-4 border-t-primary-400">
+          <Card key={note.id} onClick={() => { setCurrentNote(note); setIsEditing(true); }} className="h-72 flex flex-col relative group overflow-hidden border-t-0 hover:border-primary-500/30 transition-all">
+             {note.imageUrl && (
+                 <div className="h-32 -mx-6 -mt-6 mb-4 overflow-hidden relative bg-slate-100 dark:bg-slate-900">
+                     <img src={note.imageUrl} alt="Note Attachment" className="w-full h-full object-cover" />
+                 </div>
+             )}
              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-x-2 group-hover:translate-x-0 z-10">
                 <button 
                   onClick={(e) => { e.stopPropagation(); deleteNote(note.id); }}
-                  className="p-2 bg-white/80 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full dark:bg-slate-800/80 dark:hover:bg-red-900/20 transition-colors backdrop-blur-sm shadow-sm"
+                  className="p-2 bg-white/90 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full dark:bg-slate-800/90 dark:hover:bg-red-900/20 transition-colors backdrop-blur-sm shadow-sm"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
              </div>
-            <h3 className="text-xl font-bold text-slate-800 dark:text-white truncate pr-8 mb-1">{note.title}</h3>
-            <p className="text-xs font-medium text-slate-400 mb-4 uppercase tracking-wider">{new Date(note.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</p>
+            <h3 className={`text-xl font-bold text-slate-800 dark:text-white truncate pr-8 mb-1 ${note.imageUrl ? 'mt-0' : ''}`}>{note.title}</h3>
+            <p className="text-xs font-medium text-slate-400 mb-3 uppercase tracking-wider">{new Date(note.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</p>
             <div className="flex-1 overflow-hidden relative">
               <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">
                 {note.summary ? (
-                  <span className="block p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl text-indigo-700 dark:text-indigo-300 italic">
+                  <span className="block p-3 bg-primary-50 dark:bg-primary-900/20 rounded-xl text-primary-700 dark:text-primary-300 italic">
                     <Sparkles className="inline-block h-3 w-3 mr-1" /> {note.summary}
                   </span>
                 ) : note.content}
@@ -175,8 +217,19 @@ const NotesView = () => {
         )}
       </div>
 
-      <Modal isOpen={isEditing} onClose={() => setIsEditing(false)} title={currentNote.id ? "Edit Note" : "New Note"}>
-        <div className="space-y-6">
+      <Modal isOpen={isEditing} onClose={() => setIsEditing(false)} title={currentNote.id ? "Edit Note" : "Create Note"} className="md:pl-72">
+        <div className="space-y-4">
+          {currentNote.imageUrl && (
+            <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 group">
+                <img src={currentNote.imageUrl} alt="Preview" className="w-full max-h-60 object-contain" />
+                <button 
+                    onClick={() => setCurrentNote({...currentNote, imageUrl: undefined})}
+                    className="absolute top-2 right-2 p-1.5 bg-black/50 text-white rounded-full hover:bg-red-500 transition-colors opacity-0 group-hover:opacity-100"
+                >
+                    <X className="h-4 w-4" />
+                </button>
+            </div>
+          )}
           <Input 
             placeholder="Give it a catchy title..." 
             value={currentNote.title || ''} 
@@ -184,24 +237,30 @@ const NotesView = () => {
             className="text-xl font-bold border-transparent px-4 py-3 bg-slate-50 focus:bg-white focus:ring-0 placeholder:text-slate-300 dark:bg-slate-800 dark:focus:bg-slate-800/80"
           />
           <textarea 
-            className="w-full h-[40vh] rounded-xl border-0 bg-slate-50 p-4 text-base leading-relaxed focus:ring-2 focus:ring-primary-100 dark:bg-slate-800/50 dark:text-white resize-none transition-shadow"
+            className="w-full min-h-[40vh] rounded-xl border-0 bg-slate-50 p-4 text-base leading-relaxed focus:ring-2 focus:ring-primary-100 dark:bg-slate-800/50 dark:text-white resize-none transition-shadow"
             placeholder="Start typing your masterpiece..."
             value={currentNote.content || ''}
             onChange={e => setCurrentNote({ ...currentNote, content: e.target.value })}
           />
           {currentNote.summary && (
-            <div className="rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 p-4 text-sm text-indigo-900 dark:bg-none dark:bg-indigo-900/30 dark:text-indigo-100 ring-1 ring-indigo-100 dark:ring-indigo-700/50">
-              <div className="flex items-center gap-2 mb-1 font-semibold text-indigo-700 dark:text-indigo-300">
+            <div className="rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 p-4 text-sm text-blue-900 dark:bg-none dark:bg-blue-900/30 dark:text-blue-100 ring-1 ring-blue-100 dark:ring-blue-700/50">
+              <div className="flex items-center gap-2 mb-1 font-semibold text-blue-700 dark:text-blue-300">
                 <Sparkles className="h-4 w-4" /> AI Summary
               </div>
               {currentNote.summary}
             </div>
           )}
-          <div className="flex justify-between pt-2">
-            <Button variant="ghost" onClick={generateSummary} disabled={loadingSummary || !currentNote.content} className="text-primary-600 hover:bg-primary-50">
-              {loadingSummary ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-              {currentNote.summary ? 'Re-Summarize' : 'Summarize'}
-            </Button>
+          <div className="flex justify-between pt-2 items-center">
+            <div className="flex gap-2">
+                <Button variant="ghost" onClick={generateSummary} disabled={loadingSummary || !currentNote.content} className="text-primary-600 hover:bg-primary-50">
+                {loadingSummary ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                {currentNote.summary ? 'Re-Summarize' : 'Summarize'}
+                </Button>
+                <Button variant="ghost" onClick={() => fileInputRef.current?.click()} className="text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+                    <ImageIcon className="h-4 w-4 mr-2" /> Add Image
+                </Button>
+            </div>
+            
             <div className="flex space-x-3">
               <Button variant="secondary" onClick={() => setIsEditing(false)}>Cancel</Button>
               <Button onClick={handleSave} className="px-6">Save Note</Button>
@@ -332,7 +391,7 @@ const IdeasView = () => {
 
   return (
     <div className="space-y-8 animate-fade-in">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-gradient-to-r from-violet-100 to-fuchsia-100 dark:from-violet-900/20 dark:to-fuchsia-900/20 p-6 rounded-3xl">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-gradient-to-r from-blue-100 to-sky-100 dark:from-blue-900/20 dark:to-sky-900/20 p-6 rounded-3xl">
         <div>
            <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
              <Lightbulb className="h-8 w-8 text-yellow-500 fill-yellow-500" /> Idea Board
@@ -364,7 +423,7 @@ const IdeasView = () => {
              
              <div>
                 <div className="flex flex-wrap gap-2 mb-4">
-                    <Badge color="bg-indigo-50 text-indigo-700 ring-indigo-700/10 dark:bg-indigo-900/30 dark:text-indigo-300">
+                    <Badge color="bg-blue-50 text-blue-700 ring-blue-700/10 dark:bg-blue-900/30 dark:text-blue-300">
                         Impact: {idea.impact}/10
                     </Badge>
                     <Badge color="bg-emerald-50 text-emerald-700 ring-emerald-700/10 dark:bg-emerald-900/30 dark:text-emerald-300">
@@ -550,24 +609,24 @@ export default function App() {
           case 'dashboard':
               return (
                   <div className="space-y-10 animate-fade-in">
-                      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-700 p-10 text-white shadow-2xl shadow-primary-900/20">
+                      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 to-blue-700 p-10 text-white shadow-2xl shadow-primary-900/20">
                           <div className="absolute top-0 right-0 -mt-10 -mr-10 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
-                          <div className="absolute bottom-0 left-0 -mb-10 -ml-10 h-64 w-64 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+                          <div className="absolute bottom-0 left-0 -mb-10 -ml-10 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl"></div>
                           <div className="relative z-10">
                             <h1 className="text-4xl font-black tracking-tight mb-2">Hello, {user.name}! 👋</h1>
-                            <p className="text-violet-100 text-lg font-medium">Ready to create something amazing today?</p>
+                            <p className="text-blue-100 text-lg font-medium">Ready to create something amazing today?</p>
                           </div>
                       </div>
                       
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                            <div onClick={() => setView('notes')} className="cursor-pointer group h-full">
-                               <Card className="h-full border-t-4 border-t-blue-500 hover:shadow-xl hover:shadow-blue-500/10">
-                                   <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400">
+                               <Card className="h-full border-t-4 border-t-primary-500 hover:shadow-xl hover:shadow-primary-500/10">
+                                   <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-primary-600 dark:bg-blue-900/20 dark:text-primary-400">
                                       <FileText className="h-7 w-7" />
                                    </div>
                                    <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Notes</h3>
                                    <p className="text-slate-500 mt-2 font-medium">Capture ideas instantly.</p>
-                                   <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">
+                                   <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-primary-600 transition-colors">
                                       {notes.length} Active Notes
                                    </div>
                                </Card>
@@ -628,7 +687,7 @@ export default function App() {
       <aside className="hidden w-72 flex-col border-r border-slate-200/60 bg-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80 md:flex z-20">
         <div className="flex h-20 items-center px-8">
            <div className="flex items-center gap-3">
-             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 text-white shadow-lg shadow-primary-500/30">
+             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-primary-600 to-blue-600 text-white shadow-lg shadow-primary-500/30">
                 <Sparkles className="h-6 w-6" />
              </div>
              <span className="text-xl font-black text-slate-800 dark:text-white tracking-tight">VibePad</span>
@@ -665,7 +724,7 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
           {/* Background Decor */}
-          <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-indigo-50/50 to-transparent dark:from-indigo-950/20 pointer-events-none z-0"></div>
+          <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-blue-50/50 to-transparent dark:from-blue-950/20 pointer-events-none z-0"></div>
 
           {/* Mobile Header */}
           <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white/80 backdrop-blur-md px-4 dark:border-slate-800 dark:bg-slate-900/80 md:hidden z-20 sticky top-0">

@@ -3,6 +3,7 @@ export interface Note {
   title: string;
   content: string;
   tags: string[];
+  imageUrl?: string;
   createdAt: number;
   updatedAt: number;
   summary?: string;

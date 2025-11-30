@@ -48,11 +48,14 @@ export const Badge: React.FC<{ children: React.ReactNode; color?: string }> = ({
   </span>
 );
 
-export const Modal: React.FC<{ isOpen: boolean; onClose: () => void; title: string; children: React.ReactNode }> = ({ isOpen, onClose, title, children }) => {
+export const Modal: React.FC<{ isOpen: boolean; onClose: () => void; title: string; children: React.ReactNode; className?: string }> = ({ isOpen, onClose, title, children, className = '' }) => {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-md transition-opacity">
-      <div className="w-full max-w-lg transform overflow-hidden rounded-3xl bg-white shadow-2xl transition-all dark:bg-slate-900 ring-1 ring-black/5">
+    <div className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-md transition-all duration-300 animate-fade-in ${className}`}>
+      {/* Overlay click to close */}
+      <div className="absolute inset-0" onClick={onClose}></div>
+      
+      <div className="relative w-full max-w-2xl transform overflow-hidden rounded-3xl bg-white shadow-2xl transition-all animate-slide-up dark:bg-slate-900 ring-1 ring-black/5">
         <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5 dark:border-slate-800">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{title}</h3>
           <button onClick={onClose} className="rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-500 dark:hover:bg-slate-800 dark:hover:text-gray-300 transition-colors">
