@@ -2,10 +2,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { Note, Task, Idea } from "../types";
 
 // Initialize Gemini Client
-// In a real production app, ensure this key is not exposed to the client if not intended.
-// Here we assume a secure env or local demo usage.
-const apiKey = process.env.API_KEY || ''; 
-const ai = new GoogleGenAI({ apiKey });
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 const MODEL_FAST = 'gemini-2.5-flash';
 
@@ -14,8 +11,6 @@ export const GeminiService = {
    * Summarize a single note.
    */
   async summarizeNote(noteContent: string): Promise<string> {
-    if (!apiKey) return "API Key missing.";
-    
     try {
       const response = await ai.models.generateContent({
         model: MODEL_FAST,
@@ -32,8 +27,6 @@ export const GeminiService = {
    * Generate new ideas based on current context or a specific topic.
    */
   async generateIdeas(topic: string, existingIdeas: Idea[]): Promise<Partial<Idea>[]> {
-    if (!apiKey) throw new Error("API Key missing");
-
     const existingContext = existingIdeas.map(i => i.content).join(", ");
     
     const prompt = `Generate 3 creative and distinct ideas related to: "${topic}". 
@@ -74,8 +67,6 @@ export const GeminiService = {
    * Analyze an idea to give it a "Vibe Score" and feedback.
    */
   async analyzeIdea(ideaContent: string): Promise<{ feedback: string; vibeScore: number }> {
-    if (!apiKey) return { feedback: "No API Key", vibeScore: 5 };
-
     const prompt = `Analyze this idea: "${ideaContent}". 
     1. Give it a 'Vibe Score' from 1-100 based on how fun, creative, and exciting it is.
     2. Provide 1 sentence of constructive feedback.
@@ -109,8 +100,6 @@ export const GeminiService = {
    * Chat with the AI context-aware of the user's data.
    */
   async chatWithContext(message: string, context: { notes: Note[], tasks: Task[], ideas: Idea[] }): Promise<string> {
-    if (!apiKey) return "Please configure your API Key to chat.";
-
     const contextSummary = `
       User's Notes: ${context.notes.map(n => n.title).join(", ")}
       User's Active Tasks: ${context.tasks.filter(t => !t.completed).length} tasks pending.

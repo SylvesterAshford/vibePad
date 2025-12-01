@@ -43,10 +43,10 @@ const LoginScreen = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-blue-100 via-sky-50 to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-blue-950 p-6">
-      <div className="w-full max-w-md space-y-8 rounded-3xl bg-white/80 p-10 shadow-2xl backdrop-blur-xl dark:bg-slate-900/80 ring-1 ring-white/50">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-100 via-white to-sky-100 dark:from-slate-900 dark:via-slate-800 dark:to-blue-950 p-6">
+      <div className="w-full max-w-md space-y-8 rounded-3xl bg-white/70 p-10 shadow-2xl backdrop-blur-xl dark:bg-slate-900/70 ring-1 ring-white/50 border border-white/20">
         <div className="text-center">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-primary-500 to-sky-500 text-white shadow-lg shadow-primary-500/30 transform rotate-3">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-primary-500 to-sky-400 text-white shadow-lg shadow-primary-500/30 transform rotate-3 transition-transform hover:rotate-6">
             <Sparkles className="h-10 w-10" />
           </div>
           <h2 className="mt-8 text-4xl font-black text-slate-800 dark:text-white tracking-tight">VibePad</h2>
@@ -64,7 +64,7 @@ const LoginScreen = () => {
               className="py-4 text-lg"
             />
           </div>
-          <Button type="submit" className="w-full py-4 text-lg shadow-xl shadow-primary-600/20 rounded-xl">Let's Create Magic</Button>
+          <Button type="submit" className="w-full py-4 text-lg shadow-xl shadow-primary-600/20 rounded-xl font-bold">Let's Create Magic</Button>
         </form>
       </div>
     </div>
@@ -130,25 +130,25 @@ const NotesView = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 animate-fade-in">
+    <div className="max-w-5xl mx-auto space-y-10 animate-fade-in pb-10">
       <div className="flex flex-col items-center justify-center text-center space-y-2">
         <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Notes</h2>
-        <p className="text-slate-500 dark:text-slate-400">Capture your thoughts and ideas</p>
+        <p className="text-slate-500 dark:text-slate-400">Capture your thoughts, plans, and dreams.</p>
       </div>
 
       {/* Centered New Note Trigger Card */}
       <div className="mx-auto w-full max-w-2xl relative z-10">
         <div 
-          className="group relative flex items-center justify-between rounded-2xl bg-white shadow-[0_4px_20px_-4px_rgba(57,129,246,0.15)] ring-1 ring-slate-900/5 transition-all hover:shadow-[0_8px_25px_-5px_rgba(57,129,246,0.2)] dark:bg-slate-800 dark:ring-white/10 dark:shadow-none dark:hover:bg-slate-750"
+          className="group relative flex items-center justify-between rounded-2xl bg-white p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-slate-200 transition-all hover:shadow-[0_8px_30px_rgb(57,129,246,0.12)] hover:-translate-y-0.5 hover:ring-primary-100 dark:bg-slate-800 dark:ring-slate-700 dark:shadow-none dark:hover:bg-slate-750 dark:hover:ring-slate-600"
         >
           <div 
              onClick={() => { setCurrentNote({}); setIsEditing(true); }}
-             className="flex-1 px-5 py-4 text-lg font-medium text-slate-400 cursor-text group-hover:text-slate-500 dark:text-slate-500 dark:group-hover:text-slate-400"
+             className="flex-1 px-4 py-3 text-lg font-medium text-slate-400 cursor-text select-none group-hover:text-slate-500 dark:text-slate-500 dark:group-hover:text-slate-400"
           >
             Take a note...
           </div>
           
-          <div className="flex items-center gap-1 pr-3">
+          <div className="flex items-center gap-1 pr-2">
              <input 
                 type="file" 
                 ref={fileInputRef} 
@@ -159,17 +159,17 @@ const NotesView = () => {
             
             <button 
               onClick={() => { setCurrentNote({}); setIsEditing(true); }}
-              className="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 dark:hover:bg-slate-700 transition-colors" title="New List">
+              className="p-2.5 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary-600 dark:hover:bg-slate-700 dark:hover:text-primary-400 transition-colors" title="New List">
               <CheckSquare className="h-5 w-5" />
             </button>
             <button 
               onClick={() => fileInputRef.current?.click()}
-              className="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 dark:hover:bg-slate-700 transition-colors" title="Add Image">
+              className="p-2.5 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary-600 dark:hover:bg-slate-700 dark:hover:text-primary-400 transition-colors" title="Add Image">
               <ImageIcon className="h-5 w-5" />
             </button>
             <button 
-              onClick={() => { setCurrentNote({}); setIsEditing(true); }} // Placeholder for mic
-              className="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 dark:hover:bg-slate-700 transition-colors" title="Voice Note">
+              onClick={() => { setCurrentNote({}); setIsEditing(true); }}
+              className="p-2.5 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary-600 dark:hover:bg-slate-700 dark:hover:text-primary-400 transition-colors" title="Voice Note">
               <Mic className="h-5 w-5" />
             </button>
           </div>
@@ -181,7 +181,7 @@ const NotesView = () => {
           <Card key={note.id} onClick={() => { setCurrentNote(note); setIsEditing(true); }} className="h-72 flex flex-col relative group overflow-hidden border-t-0 hover:border-primary-500/30 transition-all">
              {note.imageUrl && (
                  <div className="h-32 -mx-6 -mt-6 mb-4 overflow-hidden relative bg-slate-100 dark:bg-slate-900">
-                     <img src={note.imageUrl} alt="Note Attachment" className="w-full h-full object-cover" />
+                     <img src={note.imageUrl} alt="Note Attachment" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                  </div>
              )}
              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-x-2 group-hover:translate-x-0 z-10">
@@ -220,7 +220,7 @@ const NotesView = () => {
       <Modal isOpen={isEditing} onClose={() => setIsEditing(false)} title={currentNote.id ? "Edit Note" : "Create Note"} className="md:pl-72">
         <div className="space-y-4">
           {currentNote.imageUrl && (
-            <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 group">
+            <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 group border border-slate-100 dark:border-slate-800">
                 <img src={currentNote.imageUrl} alt="Preview" className="w-full max-h-60 object-contain" />
                 <button 
                     onClick={() => setCurrentNote({...currentNote, imageUrl: undefined})}
@@ -234,10 +234,10 @@ const NotesView = () => {
             placeholder="Give it a catchy title..." 
             value={currentNote.title || ''} 
             onChange={e => setCurrentNote({ ...currentNote, title: e.target.value })}
-            className="text-xl font-bold border-transparent px-4 py-3 bg-slate-50 focus:bg-white focus:ring-0 placeholder:text-slate-300 dark:bg-slate-800 dark:focus:bg-slate-800/80"
+            className="text-2xl font-bold border-transparent px-2 py-3 bg-transparent focus:bg-transparent focus:ring-0 placeholder:text-slate-300 dark:bg-transparent shadow-none"
           />
           <textarea 
-            className="w-full min-h-[40vh] rounded-xl border-0 bg-slate-50 p-4 text-base leading-relaxed focus:ring-2 focus:ring-primary-100 dark:bg-slate-800/50 dark:text-white resize-none transition-shadow"
+            className="w-full min-h-[40vh] rounded-xl border-0 bg-transparent p-2 text-base leading-relaxed focus:ring-0 dark:text-white resize-none transition-shadow placeholder:text-slate-400"
             placeholder="Start typing your masterpiece..."
             value={currentNote.content || ''}
             onChange={e => setCurrentNote({ ...currentNote, content: e.target.value })}
@@ -250,7 +250,7 @@ const NotesView = () => {
               {currentNote.summary}
             </div>
           )}
-          <div className="flex justify-between pt-2 items-center">
+          <div className="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800 items-center">
             <div className="flex gap-2">
                 <Button variant="ghost" onClick={generateSummary} disabled={loadingSummary || !currentNote.content} className="text-primary-600 hover:bg-primary-50">
                 {loadingSummary ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
@@ -294,7 +294,7 @@ const TasksView = () => {
   };
 
   return (
-    <div className="space-y-8 max-w-4xl mx-auto animate-fade-in">
+    <div className="space-y-8 max-w-4xl mx-auto animate-fade-in pb-10">
       <div className="text-center md:text-left">
         <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Tasks</h2>
         <p className="text-slate-500 dark:text-slate-400 mt-1">Stay organized and get things done</p>
@@ -308,7 +308,7 @@ const TasksView = () => {
           onKeyDown={(e) => e.key === 'Enter' && handleAddTask()}
           className="border-none bg-transparent focus:ring-0 focus:bg-transparent shadow-none"
         />
-        <Button onClick={handleAddTask} className="rounded-xl px-6 shrink-0">Add Task</Button>
+        <Button onClick={handleAddTask} className="rounded-xl px-6 shrink-0 font-semibold">Add Task</Button>
       </div>
 
       <div className="space-y-3">
@@ -324,7 +324,7 @@ const TasksView = () => {
             <div className="flex items-center gap-4 cursor-pointer flex-1" onClick={() => toggleTask(task.id)}>
               <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
                 task.completed 
-                  ? 'bg-green-500 border-green-500 text-white' 
+                  ? 'bg-emerald-500 border-emerald-500 text-white' 
                   : 'border-slate-300 hover:border-primary-500 dark:border-slate-600'
               }`}>
                 {task.completed && <CheckSquare className="h-4 w-4" />}
@@ -390,13 +390,16 @@ const IdeasView = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-gradient-to-r from-blue-100 to-sky-100 dark:from-blue-900/20 dark:to-sky-900/20 p-6 rounded-3xl">
+    <div className="space-y-8 animate-fade-in pb-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-gradient-to-r from-blue-100 to-sky-100 dark:from-blue-900/20 dark:to-sky-900/20 p-8 rounded-3xl border border-blue-100/50 dark:border-blue-900/30">
         <div>
-           <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-             <Lightbulb className="h-8 w-8 text-yellow-500 fill-yellow-500" /> Idea Board
+           <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
+             <div className="p-2 bg-yellow-400/20 rounded-full">
+                <Lightbulb className="h-6 w-6 text-yellow-600 dark:text-yellow-400" /> 
+             </div>
+             Idea Board
            </h2>
-           <p className="text-slate-600 dark:text-slate-300 mt-2 max-w-md">Use AI to brainstorm your next big project or creative endeavor.</p>
+           <p className="text-slate-600 dark:text-slate-300 mt-2 max-w-md font-medium">Use AI to brainstorm your next big project or creative endeavor.</p>
         </div>
         <div className="flex w-full md:w-auto gap-2 bg-white dark:bg-slate-900 p-1.5 rounded-2xl shadow-sm ring-1 ring-black/5">
            <Input 
@@ -405,7 +408,7 @@ const IdeasView = () => {
              onChange={e => setTopic(e.target.value)}
              className="min-w-[200px] border-none shadow-none focus:bg-transparent bg-transparent"
            />
-           <Button onClick={handleGenerate} disabled={loading || !topic} className="rounded-xl shadow-none">
+           <Button onClick={handleGenerate} disabled={loading || !topic} className="rounded-xl shadow-none font-semibold">
              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 mr-2" />}
              Brainstorm
            </Button>
@@ -414,9 +417,9 @@ const IdeasView = () => {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {ideas.map((idea, idx) => (
-          <Card key={idea.id} className="relative overflow-hidden group flex flex-col justify-between h-auto min-h-[200px] animate-slide-up" style={{ animationDelay: `${idx * 50}ms` }}>
+          <Card key={idea.id} className="relative overflow-hidden group flex flex-col justify-between h-auto min-h-[220px] animate-slide-up hover:ring-2 hover:ring-primary-100 dark:hover:ring-primary-900 transition-all duration-300" style={{ animationDelay: `${idx * 50}ms` }}>
              <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                <button onClick={() => deleteIdea(idea.id)} className="p-2 text-slate-300 hover:text-red-500 bg-white/50 hover:bg-red-50 rounded-full backdrop-blur-sm">
+                <button onClick={() => deleteIdea(idea.id)} className="p-2 text-slate-300 hover:text-red-500 bg-white/50 hover:bg-red-50 rounded-full backdrop-blur-sm transition-colors">
                     <Trash2 className="h-4 w-4" />
                 </button>
              </div>
@@ -435,16 +438,16 @@ const IdeasView = () => {
                     </Badge>
                     )}
                 </div>
-                <p className="text-xl font-semibold text-slate-800 dark:text-white leading-snug">{idea.content}</p>
+                <p className="text-xl font-bold text-slate-800 dark:text-white leading-tight">{idea.content}</p>
              </div>
             
             <div className="mt-6">
                 {idea.aiFeedback ? (
-                    <div className="text-sm text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl italic">
+                    <div className="text-sm text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl italic border border-slate-100 dark:border-slate-700">
                         "{idea.aiFeedback}"
                     </div>
                 ) : (
-                    <Button variant="secondary" onClick={() => analyzeIdea(idea)} className="w-full text-xs py-2 group-hover:bg-primary-50 group-hover:text-primary-700 group-hover:border-primary-200">
+                    <Button variant="secondary" onClick={() => analyzeIdea(idea)} className="w-full text-xs py-2 group-hover:bg-primary-50 group-hover:text-primary-700 group-hover:border-primary-200 transition-all">
                         <Wand2 className="h-3 w-3 mr-2" /> Analyze Vibe
                     </Button>
                 )}
@@ -560,7 +563,7 @@ const ChatView = () => {
             <Button 
                 onClick={handleSend} 
                 disabled={loading || !input.trim()} 
-                className="rounded-xl !p-0 !w-10 !h-10 flex items-center justify-center bg-primary-600 hover:bg-primary-700"
+                className="rounded-xl !p-0 !w-10 !h-10 flex items-center justify-center bg-primary-600 hover:bg-primary-700 transition-colors"
             >
                 <Send className="h-4 w-4 text-white ml-0.5" />
             </Button>
@@ -608,7 +611,7 @@ export default function App() {
       switch (currentView) {
           case 'dashboard':
               return (
-                  <div className="space-y-10 animate-fade-in">
+                  <div className="space-y-10 animate-fade-in pb-10">
                       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 to-blue-700 p-10 text-white shadow-2xl shadow-primary-900/20">
                           <div className="absolute top-0 right-0 -mt-10 -mr-10 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
                           <div className="absolute bottom-0 left-0 -mb-10 -ml-10 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl"></div>
@@ -620,7 +623,7 @@ export default function App() {
                       
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                            <div onClick={() => setView('notes')} className="cursor-pointer group h-full">
-                               <Card className="h-full border-t-4 border-t-primary-500 hover:shadow-xl hover:shadow-primary-500/10">
+                               <Card className="h-full border-t-4 border-t-primary-500 hover:shadow-xl hover:shadow-primary-500/10 transition-all duration-300">
                                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-primary-600 dark:bg-blue-900/20 dark:text-primary-400">
                                       <FileText className="h-7 w-7" />
                                    </div>
@@ -632,7 +635,7 @@ export default function App() {
                                </Card>
                            </div>
                            <div onClick={() => setView('tasks')} className="cursor-pointer group h-full">
-                               <Card className="h-full border-t-4 border-t-emerald-500 hover:shadow-xl hover:shadow-emerald-500/10">
+                               <Card className="h-full border-t-4 border-t-emerald-500 hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300">
                                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400">
                                       <CheckSquare className="h-7 w-7" />
                                    </div>
@@ -644,7 +647,7 @@ export default function App() {
                                </Card>
                            </div>
                            <div onClick={() => setView('ideas')} className="cursor-pointer group h-full">
-                               <Card className="h-full border-t-4 border-t-amber-500 hover:shadow-xl hover:shadow-amber-500/10">
+                               <Card className="h-full border-t-4 border-t-amber-500 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300">
                                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400">
                                       <Lightbulb className="h-7 w-7" />
                                    </div>
@@ -701,7 +704,7 @@ export default function App() {
            <NavItem view="chat" icon={MessageSquare} label="AI Assistant" />
         </nav>
         <div className="p-6">
-            <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4 border border-slate-100 dark:bg-slate-800 dark:border-slate-700">
+            <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4 border border-slate-100 dark:bg-slate-800 dark:border-slate-700 transition-colors">
                 <div className="flex items-center space-x-3 overflow-hidden">
                     <img src={user.avatarUrl} alt="User" className="h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-700" />
                     <div className="flex flex-col min-w-0">
@@ -729,10 +732,12 @@ export default function App() {
           {/* Mobile Header */}
           <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white/80 backdrop-blur-md px-4 dark:border-slate-800 dark:bg-slate-900/80 md:hidden z-20 sticky top-0">
               <div className="flex items-center gap-2">
-                 <Sparkles className="h-6 w-6 text-primary-600" />
-                 <span className="text-lg font-bold text-slate-900 dark:text-white">VibePad</span>
+                 <div className="p-1.5 bg-primary-100 rounded-lg dark:bg-primary-900/30">
+                    <Sparkles className="h-5 w-5 text-primary-600 dark:text-primary-400" />
+                 </div>
+                 <span className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">VibePad</span>
               </div>
-              <button onClick={() => setView('dashboard')} className="p-2 text-slate-600">
+              <button onClick={() => setView('dashboard')} className="p-2 text-slate-600 hover:bg-slate-100 rounded-full">
                   <Layout className="h-6 w-6" />
               </button>
           </header>
@@ -744,22 +749,22 @@ export default function App() {
           </div>
           
           {/* Mobile Bottom Nav */}
-          <div className="md:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 flex justify-around p-3 pb-safe z-30">
-             <button onClick={() => setView('notes')} className={`flex flex-col items-center p-2 rounded-xl transition-all ${currentView === 'notes' ? 'text-primary-600 scale-110' : 'text-slate-400'}`}>
+          <div className="md:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 flex justify-around p-3 pb-safe z-30 shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.05)]">
+             <button onClick={() => setView('notes')} className={`flex flex-col items-center p-2 rounded-xl transition-all duration-300 ${currentView === 'notes' ? 'text-primary-600 scale-110' : 'text-slate-400 active:scale-95'}`}>
                <FileText className="h-6 w-6"/>
-               {currentView === 'notes' && <span className="h-1 w-1 rounded-full bg-primary-600 mt-1"></span>}
+               {currentView === 'notes' && <span className="h-1 w-1 rounded-full bg-primary-600 mt-1 animate-fade-in"></span>}
              </button>
-             <button onClick={() => setView('tasks')} className={`flex flex-col items-center p-2 rounded-xl transition-all ${currentView === 'tasks' ? 'text-emerald-600 scale-110' : 'text-slate-400'}`}>
+             <button onClick={() => setView('tasks')} className={`flex flex-col items-center p-2 rounded-xl transition-all duration-300 ${currentView === 'tasks' ? 'text-emerald-600 scale-110' : 'text-slate-400 active:scale-95'}`}>
                <CheckSquare className="h-6 w-6"/>
-               {currentView === 'tasks' && <span className="h-1 w-1 rounded-full bg-emerald-600 mt-1"></span>}
+               {currentView === 'tasks' && <span className="h-1 w-1 rounded-full bg-emerald-600 mt-1 animate-fade-in"></span>}
              </button>
-             <button onClick={() => setView('ideas')} className={`flex flex-col items-center p-2 rounded-xl transition-all ${currentView === 'ideas' ? 'text-amber-500 scale-110' : 'text-slate-400'}`}>
+             <button onClick={() => setView('ideas')} className={`flex flex-col items-center p-2 rounded-xl transition-all duration-300 ${currentView === 'ideas' ? 'text-amber-500 scale-110' : 'text-slate-400 active:scale-95'}`}>
                <Lightbulb className="h-6 w-6"/>
-               {currentView === 'ideas' && <span className="h-1 w-1 rounded-full bg-amber-500 mt-1"></span>}
+               {currentView === 'ideas' && <span className="h-1 w-1 rounded-full bg-amber-500 mt-1 animate-fade-in"></span>}
              </button>
-             <button onClick={() => setView('chat')} className={`flex flex-col items-center p-2 rounded-xl transition-all ${currentView === 'chat' ? 'text-primary-600 scale-110' : 'text-slate-400'}`}>
+             <button onClick={() => setView('chat')} className={`flex flex-col items-center p-2 rounded-xl transition-all duration-300 ${currentView === 'chat' ? 'text-primary-600 scale-110' : 'text-slate-400 active:scale-95'}`}>
                <MessageSquare className="h-6 w-6"/>
-               {currentView === 'chat' && <span className="h-1 w-1 rounded-full bg-primary-600 mt-1"></span>}
+               {currentView === 'chat' && <span className="h-1 w-1 rounded-full bg-primary-600 mt-1 animate-fade-in"></span>}
              </button>
           </div>
       </main>
